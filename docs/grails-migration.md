@@ -78,15 +78,10 @@ pnpm exec prisma migrate dev --name init
 pnpm run scrape:grails
 ```
 
-**Scheduled re-scraping (production):** a cron job on `bleu-generic-1` runs the scraper
-every 6 hours, for as long as Grails' API stays up:
-```
-0 */6 * * * cd /home/bleu/ens-marketplace && docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm api pnpm run scrape:grails >> /home/bleu/ens-marketplace/scrape-grails.log 2>&1
-```
-This runs inside the same Docker Compose network as `apps/api` (see
-`deploy/docker-compose.yml`) so it can reach `api-postgres`, which isn't exposed to the
-internet. A GitHub Actions version of this job isn't viable here — Actions runners have no
-network path into that private database.
+**Scheduled re-scraping:** the scraper on `bleu-generic-1` was retired on
+2026-12-11 together with the hosted backend and its PostgreSQL container. The
+six-hour cron is disabled. Use the manual refresh above against a development
+PostgreSQL instance when needed.
 
 **Serving it to the Next.js app:** start `apps/api` (`pnpm --filter api run start:dev`,
 listens on port 3001 by default) and point `apps/web/.env.local`'s `GRAILS_API_URL` at it
