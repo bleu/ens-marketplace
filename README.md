@@ -34,7 +34,7 @@ forkable — if Bleu ever couldn't run this, someone else could.
 | ENSv1 (mainnet) integration — name/owner/resolver lookups via the ENS subgraph, active listings from OpenSea and Grails, a Seaport buy flow spending mainnet ETH | `apps/web/lib/ensv1.ts`, `apps/web/app/api/ensv1/` | **Live** — reads live mainnet data; purchases are genuine on-chain transactions |
 | ENSv2 Sepolia alpha integration — commit-reveal registration and a name detail/activity view against ENS Labs' own alpha contracts | `apps/web/lib/ensv2-alpha.ts`, `apps/web/app/domains/ensv2-alpha/` | **Live** — see `docs/ensv2-alpha-integration.md` for what those contracts are and the caveats |
 | Web app — Explore/detail pages for mainnet ENSv1 data and the ENSv2 alpha; Cypress e2e suite | `apps/web` | **Live** |
-| Grails listing scraper + database — keeps mainnet Grails listings reachable ahead of that API's discontinuation | `apps/api/src/scraper/`, `apps/api/src/grails/` | **Live** — see `docs/grails-migration.md` |
+| Grails listing scraper + database — keeps mainnet Grails listings reachable ahead of that API's discontinuation | `apps/api/src/scraper/`, `apps/api/src/grails/` | **Hosted backend retired 2026-12-11** — manual scraper remains available; see `docs/grails-migration.md` |
 | Renewal router (swap-in-any-token, routes to the already-deployed referrer contract) | `contracts/src/v1/` | Not written — only `ISwapAdapter.sol` (the swap-provider boundary), a skeleton deploy script, and a placeholder test exist. Slice 2, see `docs/slice-2.md` |
 | v1 core market (listings/offers/registrations, Seaport-based) | `contracts/src/market/` | Stub — grant-scope, README only |
 | Full indexer across all of ENS (name state, cross-marketplace state, search, portfolio, alerts) | `indexer/` | Stub — grant-scope, README only |
@@ -93,3 +93,7 @@ Already-deployed infrastructure this repo calls into rather than redeploys:
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Backend hosting
+
+The backend on `bleu-generic-1` was retired on 2026-12-11. CI no longer deploys it; the PostgreSQL volume is retained for recovery. Contract and frontend checks remain active.
